@@ -114,6 +114,7 @@ void PromptPath::experts_mmq(int l, const float* lat, const int32_t* ids, int ro
         up.dst = mq_gu_;
         up.ld_dst = F;
         mq_ctx_->run(up, st);
+        // Mistral 5's gateless expert activation uses this clamped squared ReLU.
         mmq::relu2_clamped_quantize(mq_gu_, mq_xq_h_, el.d_type, batch, F, g.clamp, st);
         mmq::Product dn;
         dn.w_ptrs = (const void* const*) (dn_ptrs_ + (size_t) l * NE + first_e);

@@ -81,9 +81,8 @@ struct ClampedTails {
 void swiglu_clamped_quantize(const float* gate, const float* up, void* xq, int d_type, int64_t rows, int64_t n_ff,
                              float limit, void* stream, const ClampedTails* tails = nullptr, bool exact_exp = false);
 
-/// Fused squared ReLU with the model's soft clamp + q8_1 MMQ quantization: x [rows][n_ff] floats -> xq quantized for
-/// weights of `d_type`. y = r*r with r = max(limit*tanh(x/limit), 0), or max(x, 0) when limit <= 0 (the Mistral 5
-/// experts' gateless activation).
+/// Fused squared ReLU with a soft clamp + q8_1 MMQ quantization: x [rows][n_ff] floats -> xq quantized for
+/// weights of `d_type`. y = r*r with r = max(limit*tanh(x/limit), 0), or max(x, 0) when limit <= 0.
 void relu2_clamped_quantize(const float* x, void* xq, int d_type, int64_t rows, int64_t n_ff, float limit, void* stream);
 
 /// Readies on the current device every tile `Context::run` may launch for weights of `ggml_type` with `w_rows` rows (its
